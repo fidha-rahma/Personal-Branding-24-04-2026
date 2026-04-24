@@ -1,0 +1,251 @@
+/* IMPORT FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* SMOOTH SCROLL */
+html {
+    scroll-behavior: smooth;
+}
+
+/* BACKGROUND GLOBAL */
+body {
+    background: linear-gradient(135deg, #1a001f, #330033);
+    color: white;
+}
+
+/* CONTAINER GRID */
+.container {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "navbar"
+        "home"
+        "content"
+        "footer";
+}
+
+/* HEADER */
+.header {
+    grid-area: header;
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #8b004b, #ff4da6);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+.header h1 {
+    font-size: 32px;
+}
+
+.header p {
+    opacity: 0.9;
+}
+
+/* NAVBAR */
+.navbar {
+    grid-area: navbar;
+    display: flex;
+    justify-content: center;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+}
+
+.navbar a {
+    color: white;
+    padding: 15px 20px;
+    text-decoration: none;
+    transition: 0.3s;
+    position: relative;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #ff4da6;
+    left: 0;
+    bottom: 5px;
+    transition: 0.3s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* HOME */
+.home {
+    grid-area: home;
+    display: grid;
+    gap: 20px;
+    padding: 40px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    margin: 20px;
+    text-align: center;
+}
+
+.home-text h2 {
+    font-size: 30px;
+    color: #ff4da6;
+}
+
+.home-text a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #ff4da6, #ff80bf);
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.home-text a:hover {
+    transform: scale(1.05);
+}
+
+/* IMAGE */
+.home-img img {
+    width: 200px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ff4da6;
+}
+
+/* CONTENT */
+.content {
+    grid-area: content;
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CARD STYLE */
+.content section {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.content section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #ff4da6;
+}
+
+/* TITLE */
+.content h2 {
+    color: #ff4da6;
+    margin-bottom: 10px;
+}
+
+/* LIST */
+ul {
+    margin-left: 20px;
+}
+
+/* GALLERY */
+.Gallery {
+    display: grid;
+    gap: 10px;
+}
+
+.Gallery img {
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.Gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* FORM */
+.contact-form {
+    display: grid;
+    gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+.contact-form button {
+    padding: 12px;
+    background: linear-gradient(135deg, #ff4da6, #ff80bf);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+.footer {
+    grid-area: footer;
+    text-align: center;
+    padding: 20px;
+    background: #000;
+}
+
+.social a {
+    color: #ff80bf;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+/* ================= */
+/* RESPONSIVE */
+/* ================= */
+
+/* HP */
+@media (max-width: 600px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* TABLET */
+@media (min-width: 601px) and (max-width: 992px) {
+    .content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home {
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+    }
+}
+
+/* DESKTOP */
+@media (min-width: 993px) {
+    .content {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .home {
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+    }
+
+    .Gallery {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
